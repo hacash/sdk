@@ -3,8 +3,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 case "${1:-}" in
     "") export SDK_RELEASE=0 ;;
+    --local) export SDK_RELEASE=0; : "${2:?missing local SDK output directory}" ;;
     --release|-r) export SDK_RELEASE=1 ;;
-    *) echo "usage: ./pack.sh [--release]" >&2; exit 2 ;;
+    *) echo "usage: ./pack.sh [--release | --local OUTPUT]" >&2; exit 2 ;;
 esac
 if ((SDK_RELEASE)); then
     minifier=${SDK_MINIFIER:-esbuild}
@@ -19,7 +20,7 @@ if ((SDK_RELEASE)); then
         exit 1
     }
 fi
-./check-wasm-graph.sh
+if [[ ${1:-} != --local ]]; then ./check-wasm-graph.sh; fi
 stage=$(mktemp -d "$PWD/.sdk-pack.XXXXXXXX")
 cleanup() {
     if [[ -d $stage/previous && ! -e dist ]]; then mv "$stage/previous" dist; fi
@@ -42,6 +43,11 @@ rm "$out/page/hacashsdk.js" "$out/page/hacashsdk_bg.wasm"
 echo '{"type":"module"}' >"$out/web/package.json"
 cp js/hacashsdk.{mjs,d.mts} "$out/js/"
 cp js/package.json "$out/"
+if [[ ${1:-} == --local ]]; then
+    mkdir -p "$2"
+    cp -R "$out"/{js,nodejs,page,web,package.json} "$2/"
+    exit 0
+fi
 for doc in README.md docs/README.md; do
     if [[ -f $doc ]]; then cp "$doc" "$out/$doc"; fi
 done
