@@ -25,7 +25,7 @@ if args.edition:
     # Loading a bundle never executes the copy of the installer shipped inside it.
     import importlib.util
     sys.dont_write_bytecode = True
-    path = root / "fullnodenext/release/devkit.py"
+    path = root / "fullnode/release/devkit.py"
     spec = importlib.util.spec_from_file_location("devkit", path)
     devkit = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(devkit)
@@ -47,12 +47,17 @@ with tempfile.TemporaryDirectory() as work:
 
     snapshot = dest / "sdk"
     snapshot.mkdir(parents=True)
-    for item in ("Cargo.toml", "Cargo.lock", "build.rs", "README.md", ".gitignore",
+    for item in ("Cargo.toml", "Cargo.lock", "build.rs", ".gitignore",
                  "build.sh", "pack.sh", "pack.js", "test.sh", "pack-rust.py",
                  "check-wasm-graph.sh", "wasm-size.py", "release.sh"):
         shutil.copy2(sdk / item, snapshot / item)
-    for directory in ("core", "wasm", "src", "tests", "examples", "js", "docs", "ffi"):
+    for directory in ("core", "wasm", "src", "tests", "examples", "js"):
         shutil.copytree(sdk / directory, snapshot / directory, ignore=ignore)
+    if (sdk / "README.md").is_file():
+        shutil.copy2(sdk / "README.md", snapshot)
+    for directory in ("docs", "ffi"):
+        if (sdk / directory).is_dir():
+            shutil.copytree(sdk / directory, snapshot / directory, ignore=ignore)
     # The cross-project test suite uses the full parser. Keep the packaged
     # Rust dependency graph identical to the offline presentation surface.
     sdk_manifest = snapshot / "Cargo.toml"

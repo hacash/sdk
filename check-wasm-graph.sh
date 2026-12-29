@@ -12,7 +12,7 @@ if ! sort -u <<< "$tree" | awk -F'\\|' '
         if (flags ~ /,(execute|secp-static-context),/ ||
             name == "fitsh-compiler" || name == "hvm-codegen" ||
             (name == "vmwire" && flags ~ /,hash-kernels,/) ||
-            name ~ /^(blake2|tiny-keccak|hvm|rv64|mainnet-exec-params|mainnet|hacash-api|api-service|node-api|fullnode|fullnodenext|fullnode-api|chain|engine|node|devchain|fitshc|desktop|db|x16rs|x16rs-sys|tokio|serde_json|reqwest|num-bigint|num-integer|sled|rocksdb|ocl|fullnodetest|hyper|axum)$/) {
+            name ~ /^(blake2|tiny-keccak|hvm|rv64|mainnet-exec-params|mainnet|hacash-api|api-service|node-api|fullnode|fullnode-api|chain|engine|node|devchain|fitshc|desktop|db|x16rs|x16rs-sys|tokio|serde_json|reqwest|num-bigint|num-integer|sled|rocksdb|ocl|fullnodetest|hyper|axum)$/) {
             print
             bad = 1
         }

@@ -30,14 +30,21 @@ out=$stage/dist
 mkdir -p "$out"/{js,docs}
 cargo run --locked --quiet --example operations >"$out/js/operations.mjs"
 SDK_DIST_DIR=$out ./build.sh all
+if [[ -n ${SDK_NO_MODULES_DIR:-} ]]; then
+    # Consumers embedding split assets need the original pair before page bundling.
+    mkdir -p "$SDK_NO_MODULES_DIR"
+    cp "$out/page/"{hacashsdk.js,hacashsdk_bg.wasm} "$SDK_NO_MODULES_DIR/"
+fi
 node pack.js "$out/page"
 echo 'declare function hacash_sdk(): Promise<typeof wasm_bindgen>;' >>"$out/page/hacashsdk.d.ts"
 # The page bundle already embeds its entire WASM module.
 rm "$out/page/hacashsdk.js" "$out/page/hacashsdk_bg.wasm"
 echo '{"type":"module"}' >"$out/web/package.json"
 cp js/hacashsdk.{mjs,d.mts} "$out/js/"
-cp js/package.json README.md "$out/"
-cp docs/README.md "$out/docs/"
+cp js/package.json "$out/"
+for doc in README.md docs/README.md; do
+    if [[ -f $doc ]]; then cp "$doc" "$out/$doc"; fi
+done
 if ((SDK_RELEASE)); then
     for f in "$out"/js/*.mjs "$out"/{nodejs,web}/hacashsdk.js "$out/page/hacash_sdk.js"; do
         "$minifier" "$f" --minify --target=esnext --log-level=warning --outfile="$f.tmp"
