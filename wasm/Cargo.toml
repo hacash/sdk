@@ -1,0 +1,15 @@
+[package]
+name = "hacash-sdk-wasm"
+version.workspace = true
+edition = "2024"
+
+[features]
+default = ["vm-view"]
+vm-view = ["hacash-sdk/vm-view"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+hacash-sdk = { path = "..", default-features = false }
+wasm-bindgen = "=0.2.100"

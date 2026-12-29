@@ -1,0 +1,1545 @@
+{
+  "schema": "hacash-sdk-migration-checks@1",
+  "source": {
+    "schema": "hacash.sdk/sdk-version@1",
+    "package_version": "0.2.4",
+    "abi": {
+      "major": "2",
+      "minor": "8"
+    },
+    "transport": 11,
+    "wasm_sha256": "fabf8279e9ebc2dfb0010671049e823bcaf694d49857da964082140e1bdf24fe"
+  },
+  "operations": [
+    {
+      "id": 1,
+      "name": "system.sdk_version"
+    },
+    {
+      "id": 2,
+      "name": "tx.build"
+    },
+    {
+      "id": 3,
+      "name": "tx.inspect_report"
+    },
+    {
+      "id": 4,
+      "name": "tx.inspect"
+    },
+    {
+      "id": 5,
+      "name": "tx.prepare_signature"
+    },
+    {
+      "id": 6,
+      "name": "tx.attach_signature"
+    },
+    {
+      "id": 7,
+      "name": "tx.attach_signature_unbound"
+    },
+    {
+      "id": 8,
+      "name": "tx.verify"
+    },
+    {
+      "id": 9,
+      "name": "tx.signature_report"
+    },
+    {
+      "id": 10,
+      "name": "tx.decode"
+    },
+    {
+      "id": 11,
+      "name": "tx.encode"
+    },
+    {
+      "id": 12,
+      "name": "account.verify_address"
+    },
+    {
+      "id": 13,
+      "name": "account.address_from_public_key"
+    },
+    {
+      "id": 14,
+      "name": "amount.parse"
+    },
+    {
+      "id": 15,
+      "name": "amount.format"
+    },
+    {
+      "id": 16,
+      "name": "message.prepare_signature"
+    },
+    {
+      "id": 17,
+      "name": "message.verify"
+    },
+    {
+      "id": 18,
+      "name": "policy.evaluate"
+    },
+    {
+      "id": 19,
+      "name": "system.params"
+    },
+    {
+      "id": 20,
+      "name": "tx.estimate_fee"
+    },
+    {
+      "id": 21,
+      "name": "account.verify_signature"
+    },
+    {
+      "id": 22,
+      "name": "diamond.lookup"
+    },
+    {
+      "id": 23,
+      "name": "vm.decode_call"
+    },
+    {
+      "id": 24,
+      "name": "action.describe"
+    },
+    {
+      "id": 25,
+      "name": "vm.code"
+    },
+    {
+      "id": 26,
+      "name": "tex.build"
+    },
+    {
+      "id": 27,
+      "name": "tex.inspect"
+    },
+    {
+      "id": 28,
+      "name": "tex.prepare_signature"
+    },
+    {
+      "id": 29,
+      "name": "tex.attach_signature"
+    },
+    {
+      "id": 30,
+      "name": "tex.verify"
+    },
+    {
+      "id": 31,
+      "name": "tex.repeat"
+    }
+  ],
+  "errors": [
+    {
+      "id": 1,
+      "name": "unknown_operation"
+    },
+    {
+      "id": 2,
+      "name": "unsupported_feature"
+    },
+    {
+      "id": 3,
+      "name": "unsupported_schema"
+    },
+    {
+      "id": 4,
+      "name": "unknown_field"
+    },
+    {
+      "id": 5,
+      "name": "unknown_action"
+    },
+    {
+      "id": 6,
+      "name": "trailing_bytes"
+    },
+    {
+      "id": 7,
+      "name": "parse_failed"
+    },
+    {
+      "id": 8,
+      "name": "wrong_chain_id"
+    },
+    {
+      "id": 9,
+      "name": "expired_height"
+    },
+    {
+      "id": 10,
+      "name": "missing_inspect_context"
+    },
+    {
+      "id": 11,
+      "name": "unsupported_tx_type"
+    },
+    {
+      "id": 12,
+      "name": "invalid_address"
+    },
+    {
+      "id": 13,
+      "name": "invalid_public_key"
+    },
+    {
+      "id": 14,
+      "name": "bad_signature"
+    },
+    {
+      "id": 15,
+      "name": "review_binding_mismatch"
+    },
+    {
+      "id": 16,
+      "name": "transaction_json_mismatch"
+    },
+    {
+      "id": 17,
+      "name": "request_expired"
+    },
+    {
+      "id": 18,
+      "name": "invalid_signing_request"
+    },
+    {
+      "id": 19,
+      "name": "policy_binding_mismatch"
+    },
+    {
+      "id": 20,
+      "name": "codec_profile_mismatch"
+    }
+  ],
+  "build_vectors": [
+    {
+      "name": "hac_transfer_to",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 1,
+            "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "hacash": "12:244"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "6b347eeb521e00b67db6707a6888627f9496ca1efaddc69e02d0ecff7272718e",
+          "hash": "12a67a38925da824d9b2706d3abc2d2b2ae861fff5ade2fa8ef4430198ccad25",
+          "unsigned_body_hash": "63d90f247ad0ec633277c57157f8026eca66dfd4c62801665f3a9d21d2403f4c",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001000100e63c33a796b3032ce6b856f68fccf06608d9ed18f4010c00000000"
+        },
+        "action_name": "transfer_hac_to",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "12a67a38925da824d9b2706d3abc2d2b2ae861fff5ade2fa8ef4430198ccad25"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hac_transfer_from",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 14,
+            "from": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "hacash": "12:244"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "d0dbfe075bcc5cfca747ee34fce91b3f5cb0c48b81e60fdcc3ce4183042bf9e2",
+          "hash": "371dc73e4267c64bf7b9560bb0a790b0ed2eaeafd0ef3e8a62a20d005dd3ff77",
+          "unsigned_body_hash": "1baf3f5e22baa53b0332962c5beb5c471a9235be6fa2a8cde18ee4790c615136",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001000e00d516ad6a365398ddea2216c35125ba93dd485f3d00e63c33a796b3032ce6b856f68fccf06608d9ed18f4010c00000000"
+        },
+        "action_name": "transfer_hac_from_to",
+        "required": [
+          "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "digest": "d0dbfe075bcc5cfca747ee34fce91b3f5cb0c48b81e60fdcc3ce4183042bf9e2"
+          },
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "371dc73e4267c64bf7b9560bb0a790b0ed2eaeafd0ef3e8a62a20d005dd3ff77"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sat_transfer",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 10,
+            "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "satoshi": 500
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "6824c98d98a1276ceab7844801b489c93ee287eb7f2bf32a0182a905ef6ea516",
+          "hash": "cc47f28779790e7454b996cb84bdc04e6345b330387734fc30778c1aee08b544",
+          "unsigned_body_hash": "5bba5ae1ec2dc6a4425fe2cbf334fc3b62eddf248fbc76511aa8966163c198ed",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001000a00e63c33a796b3032ce6b856f68fccf06608d9ed1800000000000001f400000000"
+        },
+        "action_name": "transfer_sat_to",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "cc47f28779790e7454b996cb84bdc04e6345b330387734fc30778c1aee08b544"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sat_transfer_from",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 12,
+            "from": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "satoshi": 500
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "6fdb1e77945218aa15cec593f94b93966c42d05633048de31b8eac8ef3fc45b5",
+          "hash": "07075d3e62fb6158ea8b80b8c8a7d129929514a7ec8ba276d2f52eac323654ad",
+          "unsigned_body_hash": "0f2e65f5d3d2eabf92b1453830f6a1927a883b5cd1096b4d0ae3bf78d2466612",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001000c00d516ad6a365398ddea2216c35125ba93dd485f3d00e63c33a796b3032ce6b856f68fccf06608d9ed1800000000000001f400000000"
+        },
+        "action_name": "transfer_sat_from_to",
+        "required": [
+          "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "digest": "6fdb1e77945218aa15cec593f94b93966c42d05633048de31b8eac8ef3fc45b5"
+          },
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "07075d3e62fb6158ea8b80b8c8a7d129929514a7ec8ba276d2f52eac323654ad"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hacd_single",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 5,
+            "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "diamond": "WTYUIA"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "a082939fb395874f06a2f686f378763b6f4de252a84d038f74a940abf84a8220",
+          "hash": "54dfc0bd67f2256f7c754566f189760e2069c8ceb29919f7462bbe152928f2cf",
+          "unsigned_body_hash": "5cbc17d083b05b216ba802210eddc40fbd1926f6dd217218c71407aef453418d",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001000557545955494100e63c33a796b3032ce6b856f68fccf06608d9ed1800000000"
+        },
+        "action_name": "transfer_hacd_single_to",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "54dfc0bd67f2256f7c754566f189760e2069c8ceb29919f7462bbe152928f2cf"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hacd_list",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 7,
+            "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "diamonds": "WTYUIA,XVMEKB"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "ef20db01381dd6490fed8570046038ef1acfd3dde71b5a6c139bff0a9d2b87ac",
+          "hash": "ba4fab5da545eae7df05e747b03ca072c3807e51beeb76b852b7bfd13bb9984e",
+          "unsigned_body_hash": "678795fcceffa7cd56a8b02ec4e1278df7b9193d6c4c183038c959fb85e23b16",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001000700e63c33a796b3032ce6b856f68fccf06608d9ed180257545955494158564d454b4200000000"
+        },
+        "action_name": "transfer_hacd_to",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "ba4fab5da545eae7df05e747b03ca072c3807e51beeb76b852b7bfd13bb9984e"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hacd_from",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 6,
+            "from": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "diamonds": "WTYUIA,XVMEKB"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "d7471bf8ba3bfa361da32ddb9fbc37aad611e8bd1ad72591f69d0585542626c7",
+          "hash": "64e1de9822d8558177b54f5fef829d592d6a7b835bb77b5aa864819ce620b0b7",
+          "unsigned_body_hash": "a5f47434de36bdda4b80d5df58283b30a49ae55ae0e43267df7ac0d28ee8e6e2",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001000600d516ad6a365398ddea2216c35125ba93dd485f3d00e63c33a796b3032ce6b856f68fccf06608d9ed180257545955494158564d454b4200000000"
+        },
+        "action_name": "transfer_hacd_from_to",
+        "required": [
+          "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "digest": "d7471bf8ba3bfa361da32ddb9fbc37aad611e8bd1ad72591f69d0585542626c7"
+          },
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "64e1de9822d8558177b54f5fef829d592d6a7b835bb77b5aa864819ce620b0b7"
+          }
+        ]
+      }
+    },
+    {
+      "name": "asset_transfer",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 17,
+            "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "asset": {
+              "serial": 7,
+              "amount": 100
+            }
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "dd411a98a9fec3c01a64624ab33c9ec83543ba6f8105b2cacc7a856e6069deff",
+          "hash": "98e040daffd62b105a5c1ff2901410dc592b6f4da283ec735fdf4d017fb4ed8f",
+          "unsigned_body_hash": "a4789caf4da95754cf4d702075651fb15abd545ca1790624a16be9a9028afba8",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001001100e63c33a796b3032ce6b856f68fccf06608d9ed1807206400000000"
+        },
+        "action_name": "transfer_asset_to",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "98e040daffd62b105a5c1ff2901410dc592b6f4da283ec735fdf4d017fb4ed8f"
+          }
+        ]
+      }
+    },
+    {
+      "name": "height_scope",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 1042,
+            "start": 1000000,
+            "end": 0
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "36a50193d8a51b49bc03e595ace1a0ffb45c8ebc29fec49eb0b74e1220064c89",
+          "hash": "4059a5ba22460bd3bb65df6d0170ea27d49f42f90c8a443def2418d5317d3357",
+          "unsigned_body_hash": "b230b834e0390c2f740a3300bbdc983bd6e29d805b5b27de32edbb4b3f2e69a6",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001041200000f4240000000000000000000"
+        },
+        "action_name": "height_scope",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "4059a5ba22460bd3bb65df6d0170ea27d49f42f90c8a443def2418d5317d3357"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chain_allow",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 1041,
+            "chains": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "d270fcbf4f22049f3ea4895eeaa3b02178640ffdc9dec419d81d6e9412e6968e",
+          "hash": "7e2d45e4c4dfd50441eaccff56f230ba14076bac4036594e2126928b444c7d17",
+          "unsigned_body_hash": "ef3d426e8bcb6003590957208e9da797501c557aae5e0b5beacd1eed216af09d",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001041102000000010000000200000000"
+        },
+        "action_name": "chain_allow",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "7e2d45e4c4dfd50441eaccff56f230ba14076bac4036594e2126928b444c7d17"
+          }
+        ]
+      }
+    },
+    {
+      "name": "required_signers",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 1044,
+            "signers": [
+              "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+              "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "7873acb52dee8295f5f913b301a402daf11672256b562f3463e743f9c42f76ae",
+          "hash": "676c29d28ed59b72c5dfb05ec1a4bf1668635ee0e9714e27d1b2e0b161170105",
+          "unsigned_body_hash": "9131da302ec0ab22ccbbbfab2ab32f3784330b636f1d0d5058b57dc3b9abe30c",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f4010100010414000200e63c33a796b3032ce6b856f68fccf06608d9ed1800d516ad6a365398ddea2216c35125ba93dd485f3d00000000"
+        },
+        "action_name": "required_signers",
+        "required": [
+          "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "digest": "7873acb52dee8295f5f913b301a402daf11672256b562f3463e743f9c42f76ae"
+          },
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "676c29d28ed59b72c5dfb05ec1a4bf1668635ee0e9714e27d1b2e0b161170105"
+          }
+        ]
+      }
+    },
+    {
+      "name": "message",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 1025,
+            "data": "0x686920686163617368"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "6f2b341b1671e9fcfb063f625a6f09af9aae0be81f72d1ee4e51beab9efd0b29",
+          "hash": "ede2be688917f45f4451bf52c72dc4059b916b45231c610d3b457abfc2454333",
+          "unsigned_body_hash": "83ae08a23a7e29822ea0361b283f54d9f2da7331a4321936f0158a50aa2ed74a",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f40101000104010968692068616361736800000000"
+        },
+        "action_name": "message",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "ede2be688917f45f4451bf52c72dc4059b916b45231c610d3b457abfc2454333"
+          }
+        ]
+      }
+    },
+    {
+      "name": "blob",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 1026,
+            "data": "0x01020304"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "de7a71e7d87894a90fa868ad0edb8448510f862a969469062ba07e69e73a080f",
+          "hash": "57a348494e07e0ba701e68b15043fdc0fb822c42c8260eb06dce5012ab17ade4",
+          "unsigned_body_hash": "d91b617d24be6a463c58cfc5045836e64c65ba4752e05eb0052644a5157c981d",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001040200040102030400000000"
+        },
+        "action_name": "blob",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "57a348494e07e0ba701e68b15043fdc0fb822c42c8260eb06dce5012ab17ade4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "insc_push",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 32,
+            "diamonds": "WTYUIA",
+            "engraved_content": "0x68656c6c6f",
+            "engraved_type": 2,
+            "protocol_cost": "0"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "688b274e2168ceffb2de4f84ac166b4c94f808b76cad827852f86b9a72df922a",
+          "hash": "eb4e5c0cad2a7b7e7e8c8019a62a144186e1eda54aaad028a830732d7f85c527",
+          "unsigned_body_hash": "30e4d7bd719c042b02bbc8fff125531ce031fc3068ecf13902aa2b2ad650c16f",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f4010100010020015754595549410000020568656c6c6f00000000"
+        },
+        "action_name": "hacd_insc_push",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "eb4e5c0cad2a7b7e7e8c8019a62a144186e1eda54aaad028a830732d7f85c527"
+          }
+        ]
+      }
+    },
+    {
+      "name": "insc_clean",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 33,
+            "diamonds": "WTYUIA",
+            "protocol_cost": "0"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "b119104dac97960d7ab570d60a70105d94c61429a81a055a98d42af0c9b8245b",
+          "hash": "d187cf5785df55636ee248b1082248e0d965e3e5a8afa0bee5bdf0c7bd4c8924",
+          "unsigned_body_hash": "40bc4366d35ed42693806c0c72b20b5dbe7ffee7ff5f545f63b67229791e2c67",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001002101575459554941000000000000"
+        },
+        "action_name": "hacd_insc_clean",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "d187cf5785df55636ee248b1082248e0d965e3e5a8afa0bee5bdf0c7bd4c8924"
+          }
+        ]
+      }
+    },
+    {
+      "name": "insc_edit",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 34,
+            "diamond": "WTYUIA",
+            "index": 1,
+            "engraved_content": "0x00ff",
+            "protocol_cost": "0",
+            "engraved_type": 0
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "955cd670a023baa182c1d41c81b3b6fc1a4aaded6b9d26e583f246b0aaba82d7",
+          "hash": "08876b4000fa4bdb6bbb88c6c3485de3621452bd57cf9e12611011c1f93eda0d",
+          "unsigned_body_hash": "8af6251ad5fa1a6629c066fa91b34227cd1da3ade5dddb6554224b79ae573a47",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f4010100010022575459554941010000000200ff00000000"
+        },
+        "action_name": "hacd_insc_edit",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "08876b4000fa4bdb6bbb88c6c3485de3621452bd57cf9e12611011c1f93eda0d"
+          }
+        ]
+      }
+    },
+    {
+      "name": "insc_move",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 35,
+            "from_diamond": "WTYUIA",
+            "to_diamond": "XVMEKB",
+            "index": 2,
+            "protocol_cost": "0"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "ac9f869070e2c553e789f41b4ebb4c2cacb40ccee5fb510cffe2d18da0e0c66a",
+          "hash": "1654bd8e8176cf1679064e194015c95e589902f781d74be894ad5276030b4f75",
+          "unsigned_body_hash": "bc1f31dcb587dc82616cc865278059628127ccf77660a527d2336f2172c20eb5",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001002357545955494158564d454b4202000000000000"
+        },
+        "action_name": "hacd_insc_move",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "1654bd8e8176cf1679064e194015c95e589902f781d74be894ad5276030b4f75"
+          }
+        ]
+      }
+    },
+    {
+      "name": "insc_drop",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 36,
+            "diamond": "WTYUIA",
+            "index": 0,
+            "protocol_cost": "0"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "91a127d023badb400b629d76b59797df843cf36767d47d20505c3cd072f6f3ff",
+          "hash": "14b1384321ebcaf4a7fa088370ead1dab54c07616997a05480e1b507cd5dffaf",
+          "unsigned_body_hash": "1c6d9bbc92a3450c299c01fba3f7d99781368015cf12be9547234356ded16496",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001002457545955494100000000000000"
+        },
+        "action_name": "hacd_insc_drop",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "14b1384321ebcaf4a7fa088370ead1dab54c07616997a05480e1b507cd5dffaf"
+          }
+        ]
+      }
+    },
+    {
+      "name": "channel_open",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 2,
+            "channel_id": "0xabababababababababababababababab",
+            "left_bill": {
+              "address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+              "amount": "1:244"
+            },
+            "right_bill": {
+              "address": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+              "amount": "2:244"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "d84f59862830515a7e2867b39fcf155f78aab7d1337bd6700880d8ec8e0ccf0b",
+          "hash": "ea7b5cf1484f756961c6a8080d5f202b800ce3b8d83842d58189330d440f9806",
+          "unsigned_body_hash": "95b756e03c6308b07fd17d4a550f71155fed91f87b58b0e1ab074815eaaaaa4e",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f4010100010002abababababababababababababababab00e63c33a796b3032ce6b856f68fccf06608d9ed18f4010100d516ad6a365398ddea2216c35125ba93dd485f3df4010200000000"
+        },
+        "action_name": "channel_open",
+        "required": [
+          "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "digest": "d84f59862830515a7e2867b39fcf155f78aab7d1337bd6700880d8ec8e0ccf0b"
+          },
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "ea7b5cf1484f756961c6a8080d5f202b800ce3b8d83842d58189330d440f9806"
+          }
+        ]
+      }
+    },
+    {
+      "name": "channel_close",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 3,
+            "channel_id": "0xabcdabcdabcdabcdabcdabcdabcdabcd"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "a9959ca3688ff21902ffb078d64e518d70d38ca5001e7f25a001fbb98a7f2ca8",
+          "hash": "9d516b9a03e949bdf2a4e00bfd0b25464cbf88d1de889364ee0f52fffaba7ae9",
+          "unsigned_body_hash": "81a8f5bee819f41f5aee33d2e030c605c94ad6c7a330a3cfb88f6f50ee684a72",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f4010100010003abcdabcdabcdabcdabcdabcdabcdabcd00000000"
+        },
+        "action_name": "channel_close",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "9d516b9a03e949bdf2a4e00bfd0b25464cbf88d1de889364ee0f52fffaba7ae9"
+          }
+        ]
+      }
+    },
+    {
+      "name": "asset_create",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 16,
+            "protocol_cost": "0",
+            "metadata": {
+              "serial": 1,
+              "supply": 100,
+              "decimal": 2,
+              "issuer": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+              "ticket": "0x7469636b657431",
+              "name": "0x6173736574"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "a3988b71852655f526850bf9c11481f40a9d0b184af1370e15caf56318a16879",
+          "hash": "b2fc71db0c2cd07def293c10a3df3c5d474047262012048eabdbb26ea52d1b68",
+          "unsigned_body_hash": "3d1454ca389f01254f6e472eaecd4a6363407d32cd7b8b903947de3b00a8e56d",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f40101000100100120640200e63c33a796b3032ce6b856f68fccf06608d9ed18077469636b657431056173736574000000000000"
+        },
+        "action_name": "asset_create",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "b2fc71db0c2cd07def293c10a3df3c5d474047262012048eabdbb26ea52d1b68"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hacd_mint",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 4,
+            "d": {
+              "diamond": "WTYUIA",
+              "number": 20001,
+              "prev_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "nonce": "0xbbbbbbbbbbbbbbbb",
+              "address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+              "custom_message": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "a731c631496349dbc2a0394a6dcfbfa4ecbdfea6cafcb9aa425d064c3e61c743",
+          "hash": "a2a8829bd3bb7bca1db00d9359a30d25d6fd96f9f4c248ba2ad3f980115a44cd",
+          "unsigned_body_hash": "0994006c33809ebe5a8bd03915d85700d960cc93920ba1638be047a97ce656b4",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f4010100010004575459554941004e21aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb00e63c33a796b3032ce6b856f68fccf06608d9ed18cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc00000000"
+        },
+        "action_name": "hacd_mint",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "a2a8829bd3bb7bca1db00d9359a30d25d6fd96f9f4c248ba2ad3f980115a44cd"
+          }
+        ]
+      }
+    },
+    {
+      "name": "diamond_mint_no_custom",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 4,
+            "d": {
+              "diamond": "WTYUIA",
+              "number": 100,
+              "prev_hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "nonce": "0xbbbbbbbbbbbbbbbb",
+              "address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+            }
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "7be20049ecb7245e11658f3a2054cd130018497710c4daab88810c9e22d24ec8",
+          "hash": "46405515993f2766437ded0ec6e2832344d2c24f4dbdc0ce04ae5fd909d2253d",
+          "unsigned_body_hash": "7fec8034b78df48bce22e15a5009bcb0d868ba55d08bdab17837cc4fe6cf697d",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f4010100010004575459554941000064aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb00e63c33a796b3032ce6b856f68fccf06608d9ed1800000000"
+        },
+        "action_name": "hacd_mint",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "46405515993f2766437ded0ec6e2832344d2c24f4dbdc0ce04ae5fd909d2253d"
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw_balance_floor",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 1043,
+            "addr": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "hacash": "12:244",
+            "satoshi": 100,
+            "diamond": 5,
+            "assets": [
+              {
+                "serial": 7,
+                "amount": 100
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "a9ad0351e80c72c926167b61a08c0723e32590629c0423f9ae31dcf74ce5830d",
+          "hash": "ef3ce53ff60062ca78d99c06e94aba818ab45b999f39fd8a69ce7f36bdc1f1e2",
+          "unsigned_body_hash": "c2787622493ab768c22f36927e5a7ac20d1d3765b14d8e71dbfd71d83143fd3b",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001041300e63c33a796b3032ce6b856f68fccf06608d9ed18f4010c00000000000000640000050107206400000000"
+        },
+        "action_name": "balance_floor",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "ef3ce53ff60062ca78d99c06e94aba818ab45b999f39fd8a69ce7f36bdc1f1e2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw_contract_main_call",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 44,
+            "marks": "0x000000",
+            "codeconf": 1,
+            "codes": "0x010203"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "cb955d50d8c9999e3073670c4564f3807732dfb3f444a55a6e19ac09086dcbbd",
+          "hash": "cde96918abf0fb6ee44d71e37c9646c58bfc9e3921fde0c37d9891c809583e3b",
+          "unsigned_body_hash": "ad2e412a350a8c2f11236d42395404735d63342131444f35a88a07ba02a0fc0c",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001002c00000001000301020300000000"
+        },
+        "action_name": "contract_main_call",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "cde96918abf0fb6ee44d71e37c9646c58bfc9e3921fde0c37d9891c809583e3b"
+          }
+        ]
+      }
+    },
+    {
+      "name": "raw_ast_select",
+      "source": "sdk/tests/golden_seed.json",
+      "spec": {
+        "tx_type": 2,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 25,
+            "exe_min": 1,
+            "exe_max": 1,
+            "actions": [
+              {
+                "kind": 1,
+                "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+                "hacash": "12:244"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "2",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "8af80023c7cfd189dc06b17fe399604a0e438c2e280f731e1736d4bacb0b75d3",
+          "hash": "b3d4710f8bbdcb836a44296892bbe6907f37a29f2f35171662f1830915294cd7",
+          "unsigned_body_hash": "1f51c3ba2626fdf7433e43fc13b05a3a0620a98ebf754920f33838d4e184d183",
+          "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f4010100010019010101000100e63c33a796b3032ce6b856f68fccf06608d9ed18f4010c00000000"
+        },
+        "action_name": "ast_select",
+        "required": [
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "b3d4710f8bbdcb836a44296892bbe6907f37a29f2f35171662f1830915294cd7"
+          }
+        ]
+      }
+    },
+    {
+      "name": "type3_fee_variant_1",
+      "source": "derived from hac_transfer_from",
+      "spec": {
+        "tx_type": 3,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "1:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 14,
+            "from": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "hacash": "12:244"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "3",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "id": "395b7ab6175f30821c56882d1fa5a80a033cb415b085066b5f00990f81c2dff7",
+          "hash": "eadf4713e72a912591bdb6c177361f19ddf69f30d9b4cbfddac382a197e49445",
+          "unsigned_body_hash": "49061f3c2b4b0c34179d75cb2dc12ceb8a7dbb14ab31f35a8efa6ae8d4b0adf9",
+          "body": "0300689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001000e00d516ad6a365398ddea2216c35125ba93dd485f3d00e63c33a796b3032ce6b856f68fccf06608d9ed18f4010c00000000"
+        },
+        "action_name": "transfer_hac_from_to",
+        "required": [
+          "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "digest": "395b7ab6175f30821c56882d1fa5a80a033cb415b085066b5f00990f81c2dff7"
+          },
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "eadf4713e72a912591bdb6c177361f19ddf69f30d9b4cbfddac382a197e49445"
+          }
+        ]
+      }
+    },
+    {
+      "name": "type3_fee_variant_2",
+      "source": "derived from hac_transfer_from",
+      "spec": {
+        "tx_type": 3,
+        "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+        "fee": "2:244",
+        "timestamp": 1755223764,
+        "gas_max": 0,
+        "actions": [
+          {
+            "kind": 14,
+            "from": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "hacash": "12:244"
+          }
+        ]
+      },
+      "expected": {
+        "built": {
+          "schema": "hacash.sdk/built-transaction@2",
+          "tx_type": "3",
+          "timestamp": "1755223764",
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "2:244",
+          "id": "395b7ab6175f30821c56882d1fa5a80a033cb415b085066b5f00990f81c2dff7",
+          "hash": "565efabc1b266f3f717379c2dd5c187541bca86e29291b6dea1764c9a4a48453",
+          "unsigned_body_hash": "e33debded1c3ab35c6fe0c2393ce5e6fb7bc8eee0662f20bea59d4557699ccac",
+          "body": "0300689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401020001000e00d516ad6a365398ddea2216c35125ba93dd485f3d00e63c33a796b3032ce6b856f68fccf06608d9ed18f4010c00000000"
+        },
+        "action_name": "transfer_hac_from_to",
+        "required": [
+          "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+          "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9"
+        ],
+        "digests": [
+          {
+            "signer_address": "1LRi6Wn38JtUppbFv2uWyAwtctcDLtFDFr",
+            "digest": "395b7ab6175f30821c56882d1fa5a80a033cb415b085066b5f00990f81c2dff7"
+          },
+          {
+            "signer_address": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+            "digest": "565efabc1b266f3f717379c2dd5c187541bca86e29291b6dea1764c9a4a48453"
+          }
+        ]
+      }
+    }
+  ],
+  "negative_vectors": [
+    {
+      "id": 2,
+      "payload": {
+        "spec": {
+          "tx_type": 2,
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "timestamp": 1755223764,
+          "gas_max": 0,
+          "actions": [
+            {
+              "kind": 25,
+              "exe_min": 0,
+              "exe_max": 0,
+              "actions": [],
+              "typo": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": 0,
+        "code": 7
+      }
+    },
+    {
+      "id": 2,
+      "payload": {
+        "spec": {
+          "tx_type": 2,
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "timestamp": 1755223764,
+          "gas_max": 0,
+          "actions": [
+            {
+              "kind": 1793
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": 0,
+        "code": 7
+      }
+    },
+    {
+      "id": 10,
+      "payload": {
+        "body": "0200689e96d400e63c33a796b3032ce6b856f68fccf06608d9ed18f401010001000100e63c33a796b3032ce6b856f68fccf06608d9ed18f4010c0000000000"
+      },
+      "expected": {
+        "ok": 0,
+        "code": 7
+      }
+    },
+    {
+      "id": 2,
+      "payload": {
+        "spec": {
+          "tx_type": 1,
+          "main": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+          "fee": "1:244",
+          "timestamp": 1755223764,
+          "gas_max": 0,
+          "actions": [
+            {
+              "kind": 1,
+              "to": "1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9",
+              "hacash": "12:244"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "ok": 0,
+        "code": 7
+      }
+    }
+  ]
+}

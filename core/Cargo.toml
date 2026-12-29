@@ -1,0 +1,21 @@
+[package]
+name = "sdk"
+version = "0.3.0"
+edition = "2021"
+
+[features]
+default = ["mainnet"]
+mainnet = ["dep:mainnet-tx"]
+
+[dependencies]
+chain-policy = { path = "../../protocol/policy" }
+base = { path = "../../protocol/base" }
+sys = { path = "../../protocol/sys" }
+field = { path = "../../protocol/field" }
+protocol = { path = "../../protocol/protocol", default-features = false }
+mainnet-tx = { path = "../../mainnet/tx", optional = true }
+
+[dev-dependencies]
+action-derive = { path = "../../protocol/action-derive" }
+fixtures = { path = "../../protocol/fixtures" }
+vmwire = { path = "../../hvm/wire", default-features = false, features = ["actions"] }
