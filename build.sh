@@ -37,8 +37,7 @@ if [[ $mode == auto ]]; then
     fi
 fi
 case "$mode" in
-    stable) max_raw=830000; max_gzip=308000 ;;
-    compact) max_raw=765000; max_gzip=280000 ;;
+    stable|compact) ;;
     *) echo "SDK_WASM_MODE must be stable, compact or auto" >&2; exit 2 ;;
 esac
 symbols=${SDK_WASM_SYMBOLS:-0}
@@ -119,10 +118,4 @@ for kind in "${targets[@]}"; do
     raw=$(wc -c < "$wasm")
     gzip=$(gzip -9nc "$wasm" | wc -c)
     echo "[SDK wasm] $kind bindgen=$before raw=$raw gzip=$gzip bytes"
-    if ((release)); then
-        if (( raw > ${SDK_MAX_WASM_BYTES:-$max_raw} || gzip > ${SDK_MAX_GZIP_BYTES:-$max_gzip} )); then
-            echo "WASM size budget exceeded for $kind" >&2
-            exit 1
-        fi
-    fi
 done

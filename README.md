@@ -60,7 +60,7 @@ cargo install wasm-bindgen-cli --version 0.2.100 --locked
 
 `./test.sh` runs the Rust tests, dependency checks, all three WASM packaging targets, and compatibility tests. If a sibling `fullnodetest` directory exists, it also runs the transaction flow, action description, and protocol compatibility tests in `sdk-tests`. `./pack.sh` compiles the WASM only once and updates `dist/` after the tests pass. During development, set `SDK_WASM_OPT=0` to skip optimization.
 
-Releases require `wasm-opt` from Binaryen, `wasm-validate` from WABT, esbuild, gzip, npm, zip, and sha256sum. Use `SDK_MINIFIER` to specify the esbuild path. The scripts can also use esbuild from the local node_modules or the one already installed in the Next desktop project. Release builds minify the JS and WASM and check the raw and gzip sizes of each WASM file.
+Releases require `wasm-opt` from Binaryen, `wasm-validate` from WABT, esbuild, gzip, npm, zip, and sha256sum. Use `SDK_MINIFIER` to specify the esbuild path. The scripts can also use esbuild from the local node_modules or the one already installed in the Next desktop project. Release builds minify the JS and WASM and report the raw and gzip sizes of each WASM file without enforcing a size limit.
 
 `./release.sh` includes the full test suite and the release build, and writes its output to `release/`. This contains the npm package, the Rust source package, the Web and Node distribution packages, a standalone loadable `hacash_sdk.js`, a size report, and a SHA-256 checksum manifest. It only produces local artifacts. Use the following commands to compare the Node and Web interfaces and verify file integrity.
 
