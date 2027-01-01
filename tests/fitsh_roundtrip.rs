@@ -45,7 +45,7 @@ fn explicit_small_slot_operands_do_not_collapse_to_short_opcodes() {
 
 #[test]
 fn explicit_frame_size_survives_parameter_and_slot_recovery() {
-    use fitsh_compiler::ir::{FitExt, FitIR, VmIR, parse_ir_block};
+    use fitsh_compiler::ir::{FitExt, VmIR, parse_ir_block};
     use fitsh_view::lang::format_ir_body;
 
     for (program, expected, keep_alloc) in [
@@ -70,7 +70,7 @@ fn explicit_frame_size_survives_parameter_and_slot_recovery() {
             "  ",
             hacash_sdk::CodecProfile::mainnet().address_policy(),
         );
-        let FitIR::Array(lifted) = VmIR::Array(vm).lift::<FitExt>() else {
+        let Some(lifted) = VmIR::from(vm).lift::<FitExt>().into_array() else {
             panic!("lifting a body should preserve the root block");
         };
         assert_eq!(

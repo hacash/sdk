@@ -1,9 +1,9 @@
 {
   "spec_version": "action-description@2",
   "sdk_version": "0.2.4",
-  "catalog_total": 62,
+  "catalog_total": 61,
   "sdk_profile_total": 36,
-  "call_only_total": 26,
+  "call_only_total": 25,
   "cases": [
     {
       "fixture_id": "transfer_hac_to.standard",
@@ -782,18 +782,6 @@
       "json": "{\"kind\":1554,\"diamond\":\"WTYUIA\",\"inscidx\":2}",
       "raw": "061257545955494102",
       "fullnode_description": "Syscall: query inscription at index 2 (0-based) of HACD WTYUIA",
-      "sdk_description": null,
-      "wallet_mode": "n/a (CALL_ONLY: Fullnode review only)"
-    },
-    {
-      "fixture_id": "hacd_name_list.standard",
-      "kind": 1555,
-      "name": "hacd_name_list",
-      "scope": "call",
-      "sdk_profile": false,
-      "json": "{\"kind\":1555,\"addr\":\"1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9\",\"page\":0,\"limit\":20}",
-      "raw": "061300e63c33a796b3032ce6b856f68fccf06608d9ed18000000000014",
-      "fullnode_description": "Syscall: query HACD names owned by 1MzNY1oA3kfgYi75zquj3SRUPYztzXHzK9 page 0 limit 20",
       "sdk_description": null,
       "wallet_mode": "n/a (CALL_ONLY: Fullnode review only)"
     },
